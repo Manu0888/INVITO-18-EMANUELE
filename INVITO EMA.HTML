@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>18° Compleanno Emanuele</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+        }
+
+        /* --- STILI BUSTA (TEMA ORO) --- */
+        #envelope-container {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background-color: #050505;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s, visibility 1s;
+        }
+
+        .envelope {
+            width: 300px;
+            height: 200px;
+            background-color: #111;
+            border-radius: 5px;
+            position: relative;
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.2);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid #d4af37;
+        }
+
+        .envelope-flap {
+            width: 300px;
+            height: 150px;
+            background-color: #1a1a1a;
+            border-radius: 0 0 150px 150px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 2;
+            border-bottom: 1px solid #d4af37;
+        }
+
+        #seal {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(145deg, #d4af37, #fcf6ba, #b8860b);
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5), inset 0 0 10px rgba(0, 0, 0, 0.3);
+            position: absolute;
+            top: 115px;
+            left: calc(50% - 32.5px);
+            z-index: 3;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 28px;
+            color: #4a3701;
+            animation: pulse 2s infinite;
+        }
+
+        .envelope-text {
+             color: #d4af37;
+             margin-top: -80px;
+             font-size: 14px;
+             letter-spacing: 3px;
+             z-index: 1;
+             font-weight: 600;
+        }
+
+        /* --- STILI PAGINA PRINCIPALE (ORO E NERO) --- */
+        #main-invitation {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100vh;
+            color: #fff;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 1s, visibility 1s;
+        }
+
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px 20px;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .title-18 {
+            font-size: 140px;
+            font-weight: 600;
+            margin-bottom: -50px;
+            background: linear-gradient(to bottom, #fcf6ba, #d4af37, #aa771c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.6));
+            animation: titlePulse 3s infinite;
+        }
+
+        .title-name {
+            font-family: 'Great Vibes', cursive;
+            font-size: 80px;
+            color: #fcf6ba;
+            text-shadow: 0 0 15px #d4af37;
+            margin-bottom: 10px;
+        }
+
+        .details {
+            margin: 20px 0;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            line-height: 1.6;
+            color: #eee;
+        }
+
+        .highlight {
+            color: #d4af37;
+            font-weight: 600;
+        }
+
+        #countdown {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .time-box {
+            background: rgba(212, 175, 55, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            min-width: 75px;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.1);
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #d4af37;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 18px 40px;
+            margin: 10px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            cursor: pointer;
+            letter-spacing: 1px;
+            width: 80%;
+            max-width: 300px;
+        }
+
+        .btn-map {
+            background: linear-gradient(145deg, #d4af37, #aa771c);
+            color: #000;
+        }
+
+        .btn-rsvp {
+            background: transparent;
+            border: 2px solid #d4af37;
+            color: #d4af37;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+        }
+
+        .dress-code {
+            font-style: italic;
+            color: #d4af37;
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+
+        footer { margin-top: 40px; opacity: 0.6; font-size: 0.8rem; color: #d4af37; }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 20px rgba(212, 175, 55, 0.5); }
+            50% { transform: scale(1.1); box-shadow: 0 0 40px rgba(212, 175, 55, 0.8); }
+            100% { transform: scale(1); box-shadow: 0 0 20px rgba(212, 175, 55, 0.5); }
+        }
+
+        @keyframes explode {
+             0% { transform: scale(1); opacity: 1; }
+             100% { transform: scale(8); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="envelope-container">
+        <div class="envelope">
+            <div class="envelope-flap"></div>
+            <div class="envelope-text">INVITO PER TE</div>
+            <div id="seal" onclick="openEnvelope()">
+                 <i class="fas fa-crown"></i> 
+            </div>
+        </div>
+    </div>
+
+    <div id="main-invitation">
+        <div id="particles-js"></div>
+
+        <div class="container">
+            <div class="title-18">18<sup>th</sup></div>
+            <div class="title-name">Emanuele</div>
+            
+            <p class="details">
+                Ti aspetto per festeggiare insieme!<br>
+                <span class="highlight">31 Agosto 2026</span> | <span class="highlight">Ore 20:00</span><br>
+                <span style="font-size: 1.1em;">Brigida - Caserta</span><br>
+                <span class="dress-code">Dress Code: Elegante Casual</span>
+            </p>
+
+            <div id="countdown">
+                <div class="time-box"><span id="days">00</span>Giors</div>
+                <div class="time-box"><span id="hours">00</span>Ore</div>
+                <div class="time-box"><span id="mins">00</span>Min</div>
+            </div>
+
+            <a href="https://www.google.com/maps/search/Brigida+Caserta" target="_blank" class="btn btn-map">📍 POSIZIONE LOCALE</a>
+            <br>
+            <a href="https://wa.me/393317557182?text=Ciao%20Emanuele,%20confermo%20con%20piacere%20la%20mia%20presenza!" class="btn btn-rsvp">📩 CONFERMA (WhatsApp)</a>
+
+            <footer>Un evento da non perdere 🥂</footer>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // Configurazione Particelle ORO
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 500 },
+                "color": { "value": ["#d4af37", "#fcf6ba", "#ffffff", "#aa771c"] },
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.6, "random": true },
+                "size": { "value": 3, "random": true },
+                "line_linked": { "enable": false },
+                "move": { "enable": true, "speed": 1.5, "direction": "bottom", "random": true }
+            }
+        });
+
+        function openEnvelope() {
+            document.getElementById('seal').style.animation = 'explode 0.6s forwards';
+            setTimeout(() => {
+                document.getElementById('envelope-container').style.opacity = '0';
+                document.getElementById('envelope-container').style.visibility = 'hidden';
+                document.getElementById('main-invitation').style.opacity = '1';
+                document.getElementById('main-invitation').style.visibility = 'visible';
+                document.body.style.overflow = 'auto';
+            }, 600);
+        }
+
+        // Countdown al 31 Agosto 2026
+        const targetDate = new Date("August 31, 2026 20:00:00").getTime();
+        setInterval(() => {
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+            if (diff > 0) {
+                document.getElementById("days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+                document.getElementById("hours").innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById("mins").innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
